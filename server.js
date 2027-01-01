@@ -26,8 +26,8 @@ app.use(express.static(__dirname)); // Static files serve karne ke liye
 // ==========================================
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME || 'dr8yguhui',
-    api_key: process.env.CLOUDINARY_API_KEY || '981929427569341',
-    api_secret: process.env.CLOUDINARY_API_SECRET || '5GPy1IaiebH5TPTH9jnn7uHElk8' 
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET 
 });
 
 // Multer Memory Storage Setup
@@ -81,8 +81,8 @@ testConnection();
 // 🔥 RAZORPAY SETUP
 // ==========================================
 const razorpayInstance = new Razorpay({
-    key_id: process.env.RAZORPAY_KEY_ID || 'rzp_test_Sy6ktKhuu6mh4x',
-    key_secret: process.env.RAZORPAY_KEY_SECRET || 'HvC97w46YWwUH3JvxjzjBFdW'
+    key_id: process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET
 });
 
 // ==========================================
@@ -440,7 +440,7 @@ app.post('/api/verify-payment', async (req, res) => {
         // 1. Signature Verify karna
         const sign = razorpay_order_id + "|" + razorpay_payment_id;
         const expectedSign = crypto
-            .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET || 'HvC97w46YWwUH3JvxjzjBFdW')
+            .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
             .update(sign.toString())
             .digest("hex");
 
